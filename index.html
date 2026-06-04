@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Compile</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230a0a0a'/><circle cx='16' cy='16' r='5' fill='%2300d4aa'/><circle cx='16' cy='16' r='2' fill='%230a0a0a'/></svg>"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-font-smoothing:antialiased}
+:root{
+  --black:#0a0a0a;--white:#fff;--off:#f9f9f8;
+  --g1:#f4f4f3;--g2:#ebebea;--g3:#d8d8d6;--g4:#a8a8a4;--g5:#6b6b68;--g6:#3a3a38;
+  --teal:#00d4aa;--teal-bg:#e6fdf8;--teal-dim:rgba(0,212,170,.12);
+  --blue:#2563eb;--blue-bg:#eff6ff;--amber:#d97706;--amber-bg:#fffbeb;
+  --red:#dc2626;--red-bg:#fef2f2;--green:#16a34a;--green-bg:#f0fdf4;
+  --purple:#7c3aed;--purple-bg:#f5f3ff;
+  --border:#e5e5e3;--border2:#d0d0ce;
+  --font:'Instrument Sans',system-ui,sans-serif;--serif:'Instrument Serif',Georgia,serif;--mono:'Geist Mono',monospace;
+  --sw:230px;--th:48px;--r:6px;--rl:10px
+}
+html,body{height:100%;overflow:hidden}
+body{font-family:var(--font);background:var(--white);color:var(--black);font-size:14px;display:flex;flex-direction:column}
+.tb{height:var(--th);min-height:var(--th);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 16px;gap:12px;background:var(--white);z-index:10}
+.logo{display:flex;align-items:center;gap:8px;width:var(--sw);min-width:var(--sw)}
+.lm{width:24px;height:24px;background:var(--black);border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.lm-d{width:8px;height:8px;background:var(--teal);border-radius:50%}
+.ln{font-size:15px;font-weight:700;letter-spacing:-.02em}
+.bc{font-size:13px;color:var(--g4);flex:1;display:flex;align-items:center;gap:6px}
+.bc b{color:var(--black);font-weight:600}
+.tr{display:flex;gap:8px;margin-left:auto;flex-shrink:0}
+.ts{font-size:12px;color:var(--g4);background:var(--g1);padding:4px 11px;border-radius:20px;font-weight:600;white-space:nowrap}
+.ts b{color:var(--black)}
+.shell{flex:1;display:flex;overflow:hidden}
+/* sidebar */
+.sb{width:var(--sw);min-width:var(--sw);border-right:1px solid var(--border);background:var(--off);display:flex;flex-direction:column;overflow:hidden}
+.sb-s{padding:10px 10px 6px}
+.sbox{width:100%;background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:6px 10px;font-size:13px;color:var(--black);font-family:var(--font);outline:none}
+.sbox:focus{border-color:var(--g4)}
+.sb-sec{padding:12px 12px 4px;font-size:10px;font-weight:700;color:var(--g4);letter-spacing:.08em;text-transform:uppercase}
+.sb-filters{display:flex;gap:4px;flex-wrap:wrap;padding:6px 8px 4px}
+.fc{font-size:10px;padding:3px 8px;border-radius:14px;border:1px solid var(--border);background:none;color:var(--g5);cursor:pointer;font-family:var(--font);font-weight:500;transition:all .1s}
+.fc:hover{border-color:var(--g3);color:var(--black)}
+.fc.on{background:var(--black);color:var(--white);border-color:var(--black)}
+.cl{flex:1;overflow-y:auto;padding:4px 6px 16px}.cl::-webkit-scrollbar{width:3px}.cl::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px}
+.ci{padding:8px 10px;border-radius:var(--r);cursor:pointer;margin:1px 0;transition:all .1s;display:flex;flex-direction:column;gap:3px}
+.ci:hover{background:var(--g1)}.ci.on{background:var(--white);box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.ci-top{display:flex;align-items:center;gap:7px}
+.dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;background:var(--border2)}
+.dot.s{background:var(--teal)}.dot.t{background:var(--amber)}
+.ci-n{font-size:12px;font-weight:500;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ci-m{display:flex;gap:3px;padding-left:14px;flex-wrap:wrap}
+.db{font-size:9px;padding:2px 6px;border-radius:10px;font-weight:600}
+.db-b{background:var(--green-bg);color:var(--green)}.db-i{background:var(--amber-bg);color:var(--amber)}.db-a{background:var(--red-bg);color:var(--red)}
+.tg{font-size:9px;padding:2px 6px;border-radius:10px;background:var(--g1);color:var(--g5);font-weight:500}
+.tg.co{background:var(--blue-bg);color:var(--blue)}
+.tg.fun{background:var(--purple-bg);color:var(--purple)}
+/* main */
+.main{flex:1;display:flex;overflow:hidden;min-width:0}
+.empty{flex:1;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;color:var(--g4)}
+.em{width:40px;height:40px;background:var(--g1);border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:4px}
+/* challenge view */
+.cv{flex:1;overflow-y:auto;padding:32px 44px 60px;max-width:700px;margin:0 auto;width:100%}
+.cv::-webkit-scrollbar{width:4px}.cv::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px}
+.cv-t{font-family:var(--serif);font-size:28px;font-weight:400;letter-spacing:-.02em;margin-bottom:10px;line-height:1.15}
+.cv-tags{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:20px}
+.acts{display:flex;gap:8px;margin-bottom:24px}
+.abtn{padding:8px 18px;border-radius:var(--r);border:none;font-family:var(--font);font-size:12px;font-weight:600;cursor:pointer;transition:all .12s}
+.a-s{background:var(--black);color:var(--white)}.a-s:hover{background:var(--g6)}
+.a-s.done{background:var(--teal-bg);color:var(--teal);border:1px solid var(--teal);cursor:default}
+.a-t{background:none;color:var(--g5);border:1px solid var(--border)}.a-t:hover{background:var(--g1)}
+.a-t.done{background:var(--amber-bg);color:var(--amber);border-color:var(--amber)}
+.sec{margin-bottom:22px}
+.sec-t{font-size:10px;font-weight:700;color:var(--g4);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px}
+.sec-b{font-size:13px;color:var(--g6);line-height:1.85;white-space:pre-wrap}
+.learn-box{background:var(--teal-dim);border:1px solid #b2f0e0;border-radius:var(--rl);padding:16px 18px;font-size:13px;color:var(--g6);line-height:1.85;white-space:pre-wrap;font-family:var(--mono);margin-top:6px;border-left:3px solid var(--teal)}
+.code-box{background:var(--g1);border:1px solid var(--border);border-radius:var(--r);padding:14px 16px;font-family:var(--mono);font-size:12px;color:var(--g6);line-height:1.7;border-left:3px solid var(--teal);white-space:pre-wrap;word-break:break-word;margin-top:6px}
+.hint-box{background:var(--amber-bg);border:1px solid #fde68a;border-radius:var(--r);padding:14px 16px;font-family:var(--mono);font-size:12px;color:var(--g6);line-height:1.8;white-space:pre-wrap;margin-top:6px;border-left:3px solid var(--amber)}
+.notes-a{width:100%;background:var(--g1);border:1px solid var(--border);border-radius:var(--r);padding:12px 14px;font-size:13px;font-family:var(--font);color:var(--black);outline:none;resize:vertical;line-height:1.7;min-height:90px;transition:border-color .12s}
+.notes-a:focus{border-color:var(--g4);background:var(--white)}
+.divider{height:1px;background:var(--border);margin:20px 0}
+</style>
+</head>
+<body>
+<div class="tb">
+  <div class="logo"><div class="lm"><div class="lm-d"></div></div><div class="ln">Compile</div></div>
+  <div class="bc" id="bc"></div>
+  <div class="tr"><div class="ts"><b id="ns">0</b> solved</div><div class="ts"><b id="nt">0</b> total</div></div>
+</div>
+<div class="shell">
+  <nav class="sb">
+    <div class="sb-s"><input class="sbox" id="sbox" placeholder="Search..." autocomplete="off" oninput="renderList()"/></div>
+    <div class="sb-filters" id="filts"></div>
+    <div class="sb-sec" id="secFun" style="margin-top:4px">Fundamentals</div>
+    <div class="cl" id="clFun"></div>
+    <div class="sb-sec">Security</div>
+    <div class="cl" id="clSec"></div>
+    <div class="sb-sec">DSA</div>
+    <div class="cl" id="clDsa"></div>
+  </nav>
+  <div class="main" id="main">
+    <div class="empty" id="empty">
+      <div class="em"><div class="lm" style="width:30px;height:30px;border-radius:8px"><div class="lm-d"></div></div></div>
+      <div style="font-size:14px;font-weight:600;color:var(--g5)">Pick a challenge</div>
+      <div style="font-size:13px">Select from the sidebar</div>
+    </div>
+    <div class="cv" id="cv" style="display:none"></div>
+  </div>
+</div>
+<script>
+var DATA=[{"id": "py_variables", "name": "Variables & Data Types", "difficulty": "beginner", "category": "Fundamentals", "companies": [], "tags": ["python", "basics"], "learn": "Variables store data. Python is dynamically typed - you don't declare types.\n\nCommon types:\n- int: whole numbers (42)\n- float: decimals (3.14)\n- str: text (\"hello\")\n- bool: True or False\n- list: ordered collection [1, 2, 3]\n- dict: key-value pairs {\"name\": \"Ali\"}\n\nType conversion:\n- int(\"42\") converts string to int\n- str(100) converts int to string\n- float(\"3.14\") converts to float", "description": "Write a function that takes any value and returns a string describing its type and value.\n\nFormat: \"<type>: <value>\"\n\nExamples: \"int: 42\", \"str: hello\", \"list: [1, 2, 3]\"", "examples": "describe(42)        -> \"int: 42\"\ndescribe(\"hello\")   -> \"str: hello\"\ndescribe(True)      -> \"bool: True\"\ndescribe([1,2,3])   -> \"list: [1, 2, 3]\"", "testHints": "- Use type(x).__name__ to get type as string\n- Use str(x) to convert value\n- f-strings make this clean: f\"{type_name}: {value}\""}, {"id": "py_strings", "name": "String Methods", "difficulty": "beginner", "category": "Fundamentals", "companies": [], "tags": ["python", "strings"], "learn": "Strings are immutable sequences of characters.\n\nKey methods:\n- s.upper(), s.lower(), s.strip()\n- s.split(delimiter) splits into list\n- delimiter.join(list) joins list into string\n- s.replace(old, new)\n- s.startswith(), s.endswith()\n- s.find(sub) returns index or -1\n- f\"Hello {name}\" for f-string formatting\n- s[::-1] reverses a string\n\nSlicing: s[start:end:step]\n- s[0:5] first 5 chars\n- s[-3:] last 3 chars", "description": "Write a function that takes a sentence and returns it in \"title case\" but with custom rules:\n- Capitalize the first letter of each word\n- Words 3 letters or shorter stay lowercase (unless first word)\n- Strip extra whitespace", "examples": "smart_title(\"the art of war\")      -> \"The Art of War\"\nsmart_title(\"a tale of two cities\") -> \"A Tale of Two Cities\"\nsmart_title(\"  hello   world  \")   -> \"Hello World\"", "testHints": "- Split, process each word, join back\n- Small words: a, an, the, of, in, on, at, to, for, and, but, or\n- First word always capitalized\n- strip() and split() handle whitespace"}, {"id": "py_lists", "name": "Lists & Comprehensions", "difficulty": "beginner", "category": "Fundamentals", "companies": [], "tags": ["python", "lists"], "learn": "Lists are mutable ordered collections.\n\nKey operations:\n- append(x), extend([x,y]), insert(i, x)\n- pop(), pop(i), remove(x)\n- sort(), reverse(), sorted(list)\n- len(list), min(), max(), sum()\n- x in list (membership check)\n\nList comprehension:\n- [x*2 for x in range(5)] -> [0,2,4,6,8]\n- [x for x in list if x > 0] (filtering)\n- [x.upper() for x in words]\n\nSlicing: list[start:end:step]\n- list[:3] first 3 items\n- list[::2] every other item", "description": "Write a function that takes a list of integers and returns a dictionary with:\n- \"evens\": list of even numbers, sorted\n- \"odds\": list of odd numbers, sorted\n- \"sum\": total sum of all numbers\n- \"avg\": average as float, rounded to 2 decimals", "examples": "analyze([3,1,4,1,5,9,2,6]) -> {\n  \"evens\": [2, 4, 6],\n  \"odds\": [1, 1, 3, 5, 9],\n  \"sum\": 31,\n  \"avg\": 3.88\n}", "testHints": "- Use list comprehension to filter evens/odds\n- sorted() returns a new sorted list\n- round(value, 2) for 2 decimal places\n- Handle empty list edge case"}, {"id": "py_dicts", "name": "Dictionaries", "difficulty": "beginner", "category": "Fundamentals", "companies": [], "tags": ["python", "dicts"], "learn": "Dicts are key-value mappings. Keys must be hashable (strings, ints, tuples).\n\nKey operations:\n- d[key] = value, d.get(key, default)\n- d.keys(), d.values(), d.items()\n- key in d (check existence)\n- d.update(other_dict)\n- del d[key], d.pop(key)\n\nDict comprehension:\n- {k: v*2 for k, v in d.items()}\n- {word: len(word) for word in words}\n\nCommon patterns:\n- Counting: d[x] = d.get(x, 0) + 1\n- Grouping: d.setdefault(key, []).append(val)\n- collections.Counter for counting", "description": "Write a function that takes a string and returns a dict with:\n- Character frequency count (case-insensitive, letters only)\n- Sorted by frequency descending, then alphabetically", "examples": "char_freq(\"Hello World\") -> [\n  ('l', 3), ('o', 2), ('d', 1),\n  ('e', 1), ('h', 1), ('r', 1), ('w', 1)\n]", "testHints": "- Filter with c.isalpha() and lowercase with c.lower()\n- Use a dict or Counter to count\n- Sort with sorted(items, key=lambda x: (-x[1], x[0]))\n- Return list of tuples, not dict"}, {"id": "py_functions", "name": "Functions & Closures", "difficulty": "intermediate", "category": "Fundamentals", "companies": [], "tags": ["python", "functions"], "learn": "Functions are first-class objects in Python.\n\nKey concepts:\n- *args: variable positional args (tuple)\n- **kwargs: variable keyword args (dict)\n- Default arguments: def f(x=10)\n- Lambda: lambda x: x*2\n- map(), filter(), reduce()\n\nClosures:\n- Inner function captures outer variables\n- Used for factories and decorators\n\ndef make_multiplier(n):\n    def multiply(x):\n        return x * n\n    return multiply\n\ndouble = make_multiplier(2)\ndouble(5)  # 10", "description": "Write a function make_validator that takes a list of validation rules (functions) and returns a new function that checks a value against ALL rules.\n\nEach rule is a function that returns True if valid.", "examples": "is_positive = lambda x: x > 0\nis_even = lambda x: x % 2 == 0\nis_small = lambda x: x < 100\n\ncheck = make_validator([is_positive, is_even, is_small])\ncheck(4)    -> True\ncheck(-2)   -> False  (not positive)\ncheck(3)    -> False  (not even)\ncheck(200)  -> False  (not small)", "testHints": "- Return a closure that captures the rules list\n- Use all() to check every rule passes\n- all(rule(value) for rule in rules)\n- Handle empty rules list (should return True)"}, {"id": "py_classes", "name": "Classes & OOP", "difficulty": "intermediate", "category": "Fundamentals", "companies": [], "tags": ["python", "oop"], "learn": "Classes bundle data and behavior together.\n\nKey concepts:\n- __init__: constructor\n- self: reference to instance\n- Instance vs class attributes\n- Methods: regular, @classmethod, @staticmethod\n- Inheritance: class Child(Parent)\n- super().__init__() calls parent constructor\n- __str__ and __repr__ for string representation\n- @property for computed attributes\n\nclass Animal:\n    def __init__(self, name):\n        self.name = name\n    def speak(self):\n        raise NotImplementedError\n\nclass Dog(Animal):\n    def speak(self):\n        return f\"{self.name} says Woof!\"", "description": "Build a BankAccount class with:\n- __init__(owner, balance=0)\n- deposit(amount) - adds to balance\n- withdraw(amount) - subtracts, raises ValueError if insufficient\n- transfer(amount, other_account) - moves money between accounts\n- __str__ returns \"owner: $balance\"\n- A transaction history list tracking all operations", "examples": "acc1 = BankAccount(\"Ali\", 1000)\nacc2 = BankAccount(\"Sara\", 500)\nacc1.deposit(200)       # balance: 1200\nacc1.withdraw(100)      # balance: 1100\nacc1.transfer(300, acc2) # acc1: 800, acc2: 800\nstr(acc1)               -> \"Ali: $800\"\nlen(acc1.history)       -> 3", "testHints": "- Store transactions as list of dicts or strings\n- withdraw should raise ValueError, not just return False\n- transfer = withdraw from self + deposit to other\n- Use f-string for __str__: f\"{self.owner}: ${self.balance}\""}, {"id": "py_decorators", "name": "Decorators", "difficulty": "advanced", "category": "Fundamentals", "companies": ["Google", "Meta"], "tags": ["python", "advanced"], "learn": "Decorators modify functions without changing their code.\n\nA decorator is a function that takes a function and returns a modified function.\n\nimport functools\n\ndef timer(func):\n    @functools.wraps(func)\n    def wrapper(*args, **kwargs):\n        start = time.time()\n        result = func(*args, **kwargs)\n        print(f\"{func.__name__} took {time.time()-start:.2f}s\")\n        return result\n    return wrapper\n\n@timer\ndef slow_func():\n    time.sleep(1)\n\nCommon uses: logging, timing, auth, caching, retry logic.", "description": "Write a retry decorator that:\n- Takes max_retries as argument\n- Retries the function if it raises an exception\n- Waits (attempt * 0.1) seconds between retries (for testing just track attempts)\n- Returns the result if any attempt succeeds\n- Raises the last exception if all retries fail\n- Tracks attempt count as function.attempts attribute", "examples": "@retry(max_retries=3)\ndef flaky():\n    import random\n    if random.random() < 0.7:\n        raise ValueError(\"Failed\")\n    return \"Success\"\n\n# Will try up to 3 times before giving up", "testHints": "- retry(max_retries) returns a decorator\n- That decorator takes func and returns wrapper\n- wrapper tries func(), catches exceptions, retries\n- Use functools.wraps to preserve function metadata\n- Set wrapper.attempts = count after execution"}, {"id": "caesar", "name": "Caesar Cipher", "difficulty": "beginner", "category": "Security", "companies": ["Google", "Meta"], "tags": ["cryptography", "strings"], "description": "Implement a Caesar cipher encoder and decoder.\n\nShift each letter by a fixed number of positions. Non-alphabetic characters stay unchanged. Wraps around (Z+1=A).\n\nWrite two functions:\n- encode(text, shift) -> encoded string\n- decode(text, shift) -> decoded string", "examples": "encode(\"HELLO\", 3)       -> \"KHOOR\"\nencode(\"XYZ\", 3)         -> \"ABC\"  (wraps)\ndecode(\"KHOOR\", 3)       -> \"HELLO\"\nencode(\"Hello!\", 5)      -> \"Mjqqt!\"", "testHints": "- Use ord() and chr() for character math\n- Uppercase: ord('A')=65, lowercase: ord('a')=97\n- Wrap with modulo: (ord(c) - base + shift) % 26 + base\n- decode is just encode with negative shift"}, {"id": "rate_limiter", "name": "Token Bucket Rate Limiter", "difficulty": "intermediate", "category": "Security", "companies": ["Cloudflare", "Amazon", "Meta"], "tags": ["rate-limiting", "system-design"], "description": "Implement a token bucket rate limiter.\n\nRules:\n- Bucket has a max capacity of tokens\n- Tokens refill at a fixed rate per second\n- Each request consumes one token\n- If no tokens, request is rejected", "examples": "rl = RateLimiter(3, 1)\nrl.allow_request(0)  -> True   (3 tokens)\nrl.allow_request(0)  -> True   (2 tokens)\nrl.allow_request(0)  -> True   (1 token)\nrl.allow_request(0)  -> False  (empty)\nrl.allow_request(1)  -> True   (refilled)", "testHints": "- Track tokens and last_refill_time\n- On each request: refill based on elapsed time\n- tokens = min(capacity, tokens + elapsed * rate)\n- If tokens >= 1: allow and decrement"}, {"id": "xss_detector", "name": "XSS Payload Detector", "difficulty": "intermediate", "category": "Security", "companies": ["Cloudflare", "Google"], "tags": ["web-security", "regex"], "description": "Detect potential XSS payloads in user input.\n\nFlag strings containing:\n- Script tags (any case)\n- Event handlers (onerror, onload, onclick)\n- javascript: protocol\n\nReturn True if XSS detected, False if clean.", "examples": "is_xss(\"<script>alert(1)\") -> True\nis_xss(\"<img onerror=x>\")  -> True\nis_xss(\"Hello world\")      -> False\nis_xss(\"<b>Bold<\/b>\")      -> False", "testHints": "- Use re.search with re.IGNORECASE\n- Pattern for script: r'<\\s*script'\n- Pattern for handlers: r'\\bon\\w+\\s*='\n- Pattern for protocol: r'javascript\\s*:'"}, {"id": "lru_cache", "name": "LRU Cache", "difficulty": "advanced", "category": "DSA", "companies": ["Meta", "Amazon", "Google", "Microsoft"], "tags": ["design", "hash-map", "linked-list"], "description": "Design a Least Recently Used (LRU) cache.\n\n- get(key): return value or -1. Mark recently used.\n- put(key, value): insert/update. Evict LRU if full.\n\nBoth operations must be O(1).", "examples": "cache = LRUCache(2)\ncache.put(1, 1)\ncache.put(2, 2)\ncache.get(1)    -> 1\ncache.put(3, 3) # evicts key 2\ncache.get(2)    -> -1", "testHints": "- OrderedDict makes this easy in Python\n- move_to_end(key) on access\n- popitem(last=False) to evict LRU\n- Or build with doubly-linked list + dict for interviews"}, {"id": "two_sum", "name": "Two Sum", "difficulty": "beginner", "category": "DSA", "companies": ["Google", "Amazon", "Meta", "Microsoft"], "tags": ["hash-map", "arrays"], "description": "Given an array and target, return indices of two numbers that sum to target.\n\nOne solution guaranteed. Can't use same element twice.\nAim for O(n).", "examples": "two_sum([2,7,11,15], 9)  -> [0, 1]\ntwo_sum([3,2,4], 6)     -> [1, 2]\ntwo_sum([3,3], 6)       -> [0, 1]", "testHints": "- Use a dict to store {value: index}\n- For each num, check if (target - num) is in dict\n- One pass through the array\n- Handle negative numbers too"}, {"id": "ip_validator", "name": "IP Address Validator", "difficulty": "beginner", "category": "Security", "companies": ["Cloudflare", "Amazon"], "tags": ["networking", "strings"], "description": "Validate IPv4 and IPv6 addresses.\n\nIPv4: 4 dot-separated octets, 0-255, no leading zeros.\nIPv6: 8 colon-separated groups of 1-4 hex digits.\n\nReturn \"IPv4\", \"IPv6\", or \"Neither\".", "examples": "validate_ip(\"192.168.1.1\")    -> \"IPv4\"\nvalidate_ip(\"2001:db8::8a2e\") -> \"Neither\" (shortened)\nvalidate_ip(\"256.1.1.1\")     -> \"Neither\"", "testHints": "- Split by '.' for IPv4, ':' for IPv6\n- IPv4: exactly 4 parts, each numeric 0-255, no leading zeros\n- IPv6: exactly 8 parts, each 1-4 hex chars\n- Use try/except or regex for validation"}, {"id": "sliding_window", "name": "Longest Substring No Repeat", "difficulty": "intermediate", "category": "DSA", "companies": ["Google", "Amazon", "Meta", "Microsoft", "Apple"], "tags": ["sliding-window", "strings"], "description": "Find the length of the longest substring without repeating characters.\n\nAim for O(n) time using sliding window.", "examples": "length_of_longest(\"abcabcbb\") -> 3\nlength_of_longest(\"bbbbb\")    -> 1\nlength_of_longest(\"pwwkew\")   -> 3\nlength_of_longest(\"\")         -> 0", "testHints": "- Two pointers: left and right\n- Use a set or dict to track chars in window\n- When duplicate found, shrink left pointer\n- Track max window size throughout"}];
+var FILTERS=["all","beginner","intermediate","advanced"];
+var prog=(function(){try{var r=localStorage.getItem("compile_v5");if(r)return JSON.parse(r)}catch(e){}return{solved:[],tried:[],notes:{}}})();
+function save(){localStorage.setItem("compile_v5",JSON.stringify(prog))}
+var curId=null,curFilter="all";
+function esc(s){return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+function renderFilters(){
+  document.getElementById("filts").innerHTML=FILTERS.map(function(f){
+    return '<button class="fc'+(curFilter===f?" on":"")+'">'+( f==="all"?"All":f.charAt(0).toUpperCase()+f.slice(1))+'</button>'
+  }).join("");
+  document.querySelectorAll("#filts .fc").forEach(function(btn,i){
+    btn.onclick=function(){curFilter=FILTERS[i];renderFilters();renderList()}
+  })
+}
+function renderList(){
+  var q=document.getElementById("sbox").value.toLowerCase();
+  document.getElementById("ns").textContent=prog.solved.length;
+  document.getElementById("nt").textContent=DATA.length;
+  ["Fundamentals","Security","DSA"].forEach(function(cat){
+    var elId=cat==="Fundamentals"?"clFun":cat==="Security"?"clSec":"clDsa";
+    var el=document.getElementById(elId);el.innerHTML="";
+    DATA.filter(function(c){
+      if(c.category!==cat)return false;
+      if(curFilter!=="all"&&c.difficulty!==curFilter)return false;
+      if(q&&c.name.toLowerCase().indexOf(q)<0&&c.tags.join(" ").indexOf(q)<0)return false;
+      return true
+    }).forEach(function(c){
+      var solved=prog.solved.indexOf(c.id)>=0;
+      var tried=!solved&&prog.tried.indexOf(c.id)>=0;
+      var dc=c.difficulty==="beginner"?"db-b":c.difficulty==="intermediate"?"db-i":"db-a";
+      var item=document.createElement("div");
+      item.className="ci"+(curId===c.id?" on":"");
+      item.onclick=function(){openChallenge(c.id)};
+      item.innerHTML='<div class="ci-top"><div class="dot'+(solved?" s":tried?" t":"")+'"></div><div class="ci-n">'+esc(c.name)+'</div></div><div class="ci-m"><span class="db '+dc+'">'+c.difficulty.charAt(0).toUpperCase()+c.difficulty.slice(1)+'</span>'+(c.category==="Fundamentals"?'<span class="tg fun">Python</span>':'')+c.companies.slice(0,2).map(function(co){return'<span class="tg co">'+co+'</span>'}).join("")+'</div>';
+      el.appendChild(item)
+    })
+  })
+}
+function openChallenge(id){
+  curId=id;
+  var c=DATA.filter(function(x){return x.id===id})[0];
+  if(!c)return;
+  document.getElementById("empty").style.display="none";
+  var cv=document.getElementById("cv");cv.style.display="block";
+  var solved=prog.solved.indexOf(id)>=0;
+  var tried=prog.tried.indexOf(id)>=0;
+  var dc=c.difficulty==="beginner"?"db-b":c.difficulty==="intermediate"?"db-i":"db-a";
+  document.getElementById("bc").innerHTML='<b>'+esc(c.category)+'</b> <span style="color:var(--g3)">/</span> <b>'+esc(c.name)+'</b>';
+  var html='<div class="cv-t">'+esc(c.name)+'</div><div class="cv-tags"><span class="db '+dc+'">'+c.difficulty.charAt(0).toUpperCase()+c.difficulty.slice(1)+'</span><span class="tg">'+c.category+'</span>'+c.companies.map(function(co){return'<span class="tg co">'+co+'</span>'}).join("")+c.tags.map(function(t){return'<span class="tg">#'+t+'</span>'}).join("")+'</div>';
+  html+='<div class="acts"><button class="abtn a-s'+(solved?" done":"")+'" id="sbtn">'+(solved?"\u2713 Solved":"Mark solved")+'</button><button class="abtn a-t'+(tried?" done":"")+'" id="tbtn">'+(tried?"Attempted":"Mark attempted")+'</button></div>';
+  if(c.learn){html+='<div class="sec"><div class="sec-t">Learn</div><div class="learn-box">'+esc(c.learn)+'</div></div><div class="divider"></div>'}
+  html+='<div class="sec"><div class="sec-t">Challenge</div><div class="sec-b">'+esc(c.description)+'</div></div>';
+  html+='<div class="sec"><div class="sec-t">Examples</div><div class="code-box">'+esc(c.examples)+'</div></div>';
+  html+='<div class="sec"><div class="sec-t">Test Hints</div><div class="hint-box">'+esc(c.testHints)+'</div></div>';
+  html+='<div class="sec"><div class="sec-t">Your Notes</div><textarea class="notes-a" id="na" placeholder="Your approach, edge cases, complexity...">'+(prog.notes[id]||"")+'</textarea></div>';
+  cv.innerHTML=html;cv.scrollTop=0;
+  document.getElementById("sbtn").onclick=function(){if(prog.solved.indexOf(id)<0){prog.solved.push(id);prog.tried=prog.tried.filter(function(x){return x!==id});save()}openChallenge(id);renderList()};
+  document.getElementById("tbtn").onclick=function(){if(prog.tried.indexOf(id)<0&&prog.solved.indexOf(id)<0){prog.tried.push(id);save()}openChallenge(id);renderList()};
+  document.getElementById("na").oninput=function(){prog.notes[id]=this.value;save()};
+  renderList()
+}
+renderFilters();renderList()
+</script>
+</body>
+</html>
